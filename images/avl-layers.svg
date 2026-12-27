@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="600" viewBox="0 0 1024 600"
+     role="img" aria-labelledby="title desc" lang="ja">
+  <title id="title">階層 1 の二つの参照ノードと，階層 2 の二本の AVL 木</title>
+  <desc id="desc">上の木を中順にたどると，0，1，区間 [2, 5) への参照，5，
+    区間 [6, 9) への参照，9，10 の七つのノードが並ぶ。
+    二つの参照は，それぞれ 3 と 7 を根とする別々の木を指す。</desc>
+  <defs>
+    <style>
+      text {
+        font: 21px "Helvetica Neue", Arial, "Hiragino Sans", "Noto Sans CJK JP", sans-serif;
+        fill: #203650;
+      }
+      .level { font-size: 27px; font-weight: bold }
+      .count { fill: #455c74 }
+      .tree { fill: #f3f7fc; stroke: #cad9e9; stroke-width: 2 }
+      .edge { fill: none; stroke: #536b85; stroke-width: 3 }
+      .link { fill: none; stroke: #b44d07; stroke-width: 3; stroke-dasharray: 8 6; marker-end: url(#tip) }
+      .node circle { fill: #205b9c }
+      .node text { font-size: 25px; font-weight: 600; fill: white }
+      .ref { fill: #fff1d7; stroke: #b44d07; stroke-width: 3 }
+      .range { font-size: 24px; font-weight: 600; fill: #8a3900 }
+    </style>
+    <marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#b44d07"/>
+    </marker>
+  </defs>
+  <rect width="1024" height="600" fill="white"/>
+
+  <g transform="translate(0 40)">
+    <circle cx="42" r="13" fill="#205b9c"/>
+    <text x="68" y="7">要素（数字は位置）</text>
+    <rect x="307" y="-13" width="38" height="26" rx="5" class="ref"/>
+    <text x="359" y="7">参照ノード</text>
+    <path class="edge" d="M529 0h50"/>
+    <text x="593" y="7">親子関係</text>
+    <path class="link" d="M738 0h60"/>
+    <text x="812" y="7">参照先の木の根へ</text>
+  </g>
+
+  <g text-anchor="middle">
+    <text x="94" y="200" class="level">階層 1</text>
+    <text x="94" y="236" class="count">AVL 木 1 本</text>
+    <text x="94" y="478" class="level">階層 2</text>
+    <text x="94" y="514" class="count">AVL 木 2 本</text>
+
+    <!-- The seven nodes of the upper tree, in order: 0, 1, [2,5), 5, [6,9), 9, 10. -->
+    <g id="upper">
+      <rect class="tree" x="172" y="82" width="824" height="266" rx="18"/>
+      <path class="edge" d="M308 215L584 128L860 215 M240 302L308 215L372 302 M796 302L860 215L928 302"/>
+      <g class="node">
+        <circle r="28" cx="584" cy="128"/><text x="584" y="137">5</text>
+        <circle r="28" cx="308" cy="215"/><text x="308" y="224">1</text>
+        <circle r="28" cx="860" cy="215"/><text x="860" y="224">9</text>
+        <circle r="28" cx="240" cy="302"/><text x="240" y="311">0</text>
+        <circle r="28" cx="928" cy="302"/><text x="928" y="311">10</text>
+      </g>
+      <rect x="320" y="276" width="104" height="52" rx="9" class="ref"/>
+      <text x="372" y="310" class="range">[2, 5)</text>
+      <rect x="744" y="276" width="104" height="52" rx="9" class="ref"/>
+      <text x="796" y="310" class="range">[6, 9)</text>
+    </g>
+
+    <g id="left" class="node">
+      <rect class="tree" x="172" y="394" width="400" height="182" rx="18"/>
+      <path class="edge" d="M260 530L372 442L484 530"/>
+      <circle r="28" cx="372" cy="442"/><text x="372" y="451">3</text>
+      <circle r="28" cx="260" cy="530"/><text x="260" y="539">2</text>
+      <circle r="28" cx="484" cy="530"/><text x="484" y="539">4</text>
+    </g>
+    <g id="right" class="node">
+      <rect class="tree" x="596" y="394" width="400" height="182" rx="18"/>
+      <path class="edge" d="M684 530L796 442L908 530"/>
+      <circle r="28" cx="796" cy="442"/><text x="796" y="451">7</text>
+      <circle r="28" cx="684" cy="530"/><text x="684" y="539">6</text>
+      <circle r="28" cx="908" cy="530"/><text x="908" y="539">8</text>
+    </g>
+    <path class="link" d="M372 330V410"/>
+    <path class="link" d="M796 330V410"/>
+  </g>
+</svg>
